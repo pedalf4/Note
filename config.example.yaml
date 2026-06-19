@@ -1,0 +1,27 @@
+# Regole di riorganizzazione per la casella Gmail.
+# "query" usa la sintassi di ricerca di Gmail (https://support.google.com/mail/answer/7190).
+# "add_labels": etichette da creare/applicare ai messaggi trovati.
+# "archive": true rimuove l'etichetta INBOX (equivalente ad archiviare).
+# "mark_read": true rimuove l'etichetta UNREAD.
+rules:
+  - name: "Finanza"
+    query: "from:(@intesasanpaolo.com OR @unicredit.it OR @poste.it OR @fineco.it)"
+    add_labels: ["Finanza"]
+
+  - name: "Fatture e ricevute"
+    query: "subject:(fattura OR ricevuta OR invoice OR receipt)"
+    add_labels: ["Fatture"]
+
+  - name: "Newsletter"
+    query: "unsubscribe -label:Finanza -label:Fatture"
+    add_labels: ["Newsletter"]
+
+  - name: "Social"
+    query: "from:(facebookmail.com OR linkedin.com OR instagram.com OR twitter.com OR pinterest.com)"
+    add_labels: ["Social"]
+    archive: true
+
+  - name: "Promozioni vecchie"
+    query: "category:promotions older_than:30d"
+    archive: true
+    mark_read: true
